@@ -1,5 +1,52 @@
 # 202430323 이기웅
 
+# 12월 3일 강의 내용
+
+# 1.정렬알고리즘 개념
+정렬 알고리즘은 여러 개의 데이터를 일정한 기준에 따라 순서대로 나열하는 방법이다.
+일반적으로 숫자를 기준으로 오름차순(작은 수부터 큰 수) 또는 내림차순(큰 수부터 작은 수)으로 정렬한다.
+
+# 2.선택 정렬
+배열에서 가장 작은 데이터(최솟값)를 찾아 맨 앞의 데이터와 위치를 교환(Swap)하고, 그다음 위치부터 다시 최솟값을 찾아 교환하는 과정을 반복하며 정렬하는 방식입니다.
+
+def min_index(arr):
+    n = len(arr)
+    for i in range(0, n - 1):
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] < arr[min_idx]:
+                min_idx = j
+        # 파이썬 스타일의 두 원소 위치 교환 (Swap)
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    return arr
+
+test_arr = [5, 2, 9, 1, 15, 6]
+print("test_arr:", test_arr)
+foo = min_index(test_arr)
+print("선택 정렬 결과:", foo) # 출력: [1, 2, 5, 6, 9, 15]
+
+# 3. 삽입 정렬
+두 번째 원소(인덱스 1)부터 시작하여, 그 앞쪽(왼쪽)에 이미 정렬된 구간의 원소들과 비교하면서 자신이 들어갈 알맞은 위치를 찾아 삽입하는 방식입니다. 손안의 카드를 한 장씩 뽑아 순서대로 정렬하는 과정과 유사합니다.
+
+def insertion_sort(arr):
+    for i in range(1, len(arr)):
+        for j in range(i, 0, -1):
+            if arr[j - 1] > arr[j]:
+                arr[j - 1], arr[j] = arr[j], arr[j - 1]
+    return arr
+
+before = [31, 5, 19, 12, 15]
+
+print("before:", before)
+after = insertion_sort(before)
+print("after:", after) # 출력: [5, 12, 15, 19, 31]
+
+초기 상태 : [31, 5, 19, 12, 15]
+i = 1    : [5, 31, 19, 12, 15]  (5가 31 앞으로 이동)
+i = 2    : [5, 19, 31, 12, 15]  (19가 31 앞으로 이동)
+i = 3    : [5, 12, 19, 31, 15]  (12가 31, 19 앞으로 이동)
+i = 4    : [5, 12, 15, 19, 31]  (15가 31, 19 앞으로 이동)
+
 # 11월 26일 강의 내용
 # 1.재귀 호출(Recursion)의 개념과 동작 원리
 1. 재귀 호출(Recursion)의 개념
