@@ -17,7 +17,7 @@ def bubble_sort(arr):
                 arr[current], arr[current + 1] = arr[current + 1], arr[current]
     return arr
 
-# data는 10자리수에서 100자리수로 비정렬된 데이터 10개
+ data는 10자리수에서 100자리수로 비정렬된 데이터 10개
 data = [64, 34, 25, 12, 22, 11, 90, 88, 76, 50]
 data_foo = data.copy()
 sorted_data = bubble_sort(data_foo)
@@ -51,7 +51,7 @@ def quick_sort(arr):
     # 분할된 양쪽 리스트를 재귀적으로 정렬한 후 하나로 병합
     return quick_sort(left) + [pivot] + quick_sort(right)
 
-# data는 10자리수에서 100자리수로 비정렬된 데이터 10개
+ data는 10자리수에서 100자리수로 비정렬된 데이터 10개
 data = [64, 34, 25, 12, 22, 11, 90, 88, 76, 50]
 data_foo = data.copy()
 sorted_data = quick_sort(data_foo)
@@ -83,7 +83,7 @@ def binary_search(arr, target):
             
     return position
 
-# data는 오름차순으로 정렬된 데이터 10개
+ data는 오름차순으로 정렬된 데이터 10개
 data = [1, 5, 9, 17, 43, 56, 78, 89, 90, 100]
 target = int(input("찾고자 하는 값을 입력하세요: "))
 position = binary_search(data, target)
