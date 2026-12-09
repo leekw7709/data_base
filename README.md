@@ -1,5 +1,99 @@
 # 202430323 이기웅
 
+# 12월 8일 강의 내용
+
+# 1. 버블 정렬
+버블 정렬은 서로 인접한 두 원소를 비교하여 크기 순서가 맞지 않으면 서로 교환(Swap)하는 과정을 반복하며 정렬하는 알고리즘입니다. 한 번의 순회(Pass)가 끝날 때마다 가장 큰 값이 배열의 맨 뒤로 이동하는 모습이 마치 물속의 거품(Bubble)이 수면 위로 올라오는 것과 같아 붙여진 이름입니다.
+
+버블 정렬 구현 코드
+
+def bubble_sort(arr):
+    n = len(arr)
+    # 한 바퀴 돌 때마다 가장 큰 값이 뒤에 고정되므로 범위를 1씩 줄여가며 반복
+    for end in range(n - 1, 0, -1):
+        for current in range(0, end):
+            # 인접한 두 요소를 비교하여 앞의 값이 더 크면 교환
+            if arr[current] > arr[current + 1]:
+                arr[current], arr[current + 1] = arr[current + 1], arr[current]
+    return arr
+
+# data는 10자리수에서 100자리수로 비정렬된 데이터 10개
+data = [64, 34, 25, 12, 22, 11, 90, 88, 76, 50]
+data_foo = data.copy()
+sorted_data = bubble_sort(data_foo)
+
+print("before:", data)
+print("after:", sorted_data) # 출력: [11, 12, 22, 25, 34, 50, 64, 76, 88, 90]
+
+# 2. 퀵 정렬
+퀵 정렬은 분할 정복(Divide and Conquer) 전략과 재귀 호출(Recursion)을 사용하는 대표적인 고속 정렬 알고리즘입니다. 기준이 되는 원소인 피벗(Pivot)을 하나 정한 뒤, 피벗보다 작은 데이터는 왼쪽으로, 큰 데이터는 오른쪽으로 나누어 각각 재귀적으로 정렬합니다.
+
+퀵 정렬 구현 코드
+
+def quick_sort(arr):
+    n = len(arr)
+    # 원소가 1개 이하면 이미 정렬된 상태이므로 반환 (기저 조건)
+    if n <= 1:
+        return arr
+
+    # 가운데 요소를 기준(pivot)으로 설정
+    pivot = arr[n // 2]
+    left = []
+    right = []
+
+    # 피벗을 기준으로 작은 값은 left, 큰 값은 right로 분할
+    for num in arr:
+        if num < pivot:
+            left.append(num)
+        elif num > pivot:
+            right.append(num)
+
+    # 분할된 양쪽 리스트를 재귀적으로 정렬한 후 하나로 병합
+    return quick_sort(left) + [pivot] + quick_sort(right)
+
+# data는 10자리수에서 100자리수로 비정렬된 데이터 10개
+data = [64, 34, 25, 12, 22, 11, 90, 88, 76, 50]
+data_foo = data.copy()
+sorted_data = quick_sort(data_foo)
+
+print("before:", data)
+print("after:", sorted_data) # 출력: [11, 12, 22, 25, 34, 50, 64, 76, 88, 90]
+
+# 3. 이진 탐색
+이진 탐색은 미리 정렬되어 있는 배열에서 탐색 범위를 절반씩 좁혀가며 원하는 데이터(target)의 위치를 빠르게 찾아내는 탐색 알고리즘입니다. 처음부터 끝까지 하나씩 확인하는 순차 탐색($O(n)$)과 달리 한 번 비교할 때마다 탐색 대상이 절반으로 줄어들어 매우 효율적입니다.
+
+이진 탐색 구현 코드
+
+def binary_search(arr, target):
+    position = -1
+    start = 0
+    end = len(arr) - 1
+    
+    while start <= end:
+        # (start + end) // 2 대신 사용하여 큰 수에서의 오버플로우 방지
+        mid = start + (end - start) // 2
+        
+        if target == arr[mid]:
+            position = mid
+            break
+        elif target > arr[mid]:
+            start = mid + 1  # 오른쪽 절반 탐색
+        else:
+            end = mid - 1    # 왼쪽 절반 탐색
+            
+    return position
+
+# data는 오름차순으로 정렬된 데이터 10개
+data = [1, 5, 9, 17, 43, 56, 78, 89, 90, 100]
+target = int(input("찾고자 하는 값을 입력하세요: "))
+position = binary_search(data, target)
+
+if position == -1:
+    print("찾는 값이 없습니다.")
+else:
+    print(f"찾는 값은 index{position}번째에 있습니다.")
+
+
 # 12월 3일 강의 내용
 
 # 1.정렬알고리즘 개념
